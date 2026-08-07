@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>햇살 교실 타이머</title>
+    <meta
+      name="description"
+      content="초등학교 수업에 활용하기 좋은 따뜻하고 발랄한 교실 타이머"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app" aria-live="polite">
+      <section class="hero" aria-labelledby="timer-title">
+        <div class="hero__badge">오늘도 반짝이는 우리 교실</div>
+        <h1 id="timer-title">햇살 교실 타이머</h1>
+        <p>
+          발표, 모둠 활동, 독서 시간에 딱 맞는 밝고 따뜻한 수업용 타이머예요.
+        </p>
+      </section>
+
+      <section class="timer-card" aria-label="타이머">
+        <div class="timer-card__decor decor-star" aria-hidden="true">★</div>
+        <div class="timer-card__decor decor-pencil" aria-hidden="true">✎</div>
+
+        <div class="progress-ring" aria-hidden="true">
+          <svg viewBox="0 0 240 240" role="img">
+            <circle class="progress-ring__track" cx="120" cy="120" r="104"></circle>
+            <circle class="progress-ring__value" cx="120" cy="120" r="104"></circle>
+          </svg>
+          <div class="timer-display">
+            <span id="time-display">05:00</span>
+            <small id="status-display">준비됐어요!</small>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="타이머 조작">
+          <button class="button button--primary" id="start-pause-button" type="button">
+            시작
+          </button>
+          <button class="button" id="reset-button" type="button">처음으로</button>
+        </div>
+
+        <div class="preset-grid" aria-label="추천 시간">
+          <button class="preset is-selected" type="button" data-minutes="1">
+            <strong>1분</strong>
+            <span>짧은 발표</span>
+          </button>
+          <button class="preset" type="button" data-minutes="3">
+            <strong>3분</strong>
+            <span>생각 정리</span>
+          </button>
+          <button class="preset" type="button" data-minutes="5">
+            <strong>5분</strong>
+            <span>문제 풀이</span>
+          </button>
+          <button class="preset" type="button" data-minutes="10">
+            <strong>10분</strong>
+            <span>모둠 활동</span>
+          </button>
+          <button class="preset" type="button" data-minutes="15">
+            <strong>15분</strong>
+            <span>독서 시간</span>
+          </button>
+          <button class="preset" type="button" data-minutes="20">
+            <strong>20분</strong>
+            <span>프로젝트</span>
+          </button>
+        </div>
+
+        <form class="custom-time" id="custom-time-form">
+          <label for="custom-minutes">직접 시간 정하기</label>
+          <div>
+            <input
+              id="custom-minutes"
+              name="minutes"
+              type="number"
+              min="1"
+              max="120"
+              value="5"
+              inputmode="numeric"
+              aria-describedby="custom-time-help"
+            >
+            <span>분</span>
+            <button class="button button--small" type="submit">설정</button>
+          </div>
+          <p id="custom-time-help">1분부터 120분까지 설정할 수 있어요.</p>
+        </form>
+      </section>
+
+      <section class="tips" aria-label="활용 팁">
+        <article>
+          <span aria-hidden="true">🌱</span>
+          <h2>따뜻한 시작</h2>
+          <p>활동 전에 “몇 분 동안 해볼까요?” 하고 함께 정해 보세요.</p>
+        </article>
+        <article>
+          <span aria-hidden="true">🎈</span>
+          <h2>집중 유지</h2>
+          <p>남은 시간이 줄어드는 원을 보며 스스로 속도를 조절할 수 있어요.</p>
+        </article>
+        <article>
+          <span aria-hidden="true">👏</span>
+          <h2>기분 좋은 마무리</h2>
+          <p>시간이 끝나면 맑은 알림음과 함께 응원 문구가 나타나요.</p>
+        </article>
+      </section>
+    </main>
+
+    <div class="celebration" id="celebration" role="status" aria-live="assertive">
+      <div>
+        <span aria-hidden="true">🌟</span>
+        <strong>시간이 끝났어요!</strong>
+        <p>정말 잘했어요. 서로에게 박수를 보내요!</p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
