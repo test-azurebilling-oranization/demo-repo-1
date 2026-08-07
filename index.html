@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>초등학교 5학년 사회 플래시카드</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f3f7ff;
+        --card: #ffffff;
+        --primary: #3158d4;
+        --primary-dark: #2445ad;
+        --accent: #ffbf47;
+        --text: #182033;
+        --muted: #5d667a;
+        --shadow: 0 18px 45px rgba(49, 88, 212, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(255, 191, 71, 0.35), transparent 30rem),
+          linear-gradient(135deg, #eef4ff 0%, var(--bg) 45%, #fff8e9 100%);
+      }
+
+      main {
+        width: min(920px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 48px 0;
+      }
+
+      header {
+        margin-bottom: 28px;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        line-height: 1.15;
+      }
+
+      .subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .study-panel {
+        display: grid;
+        gap: 18px;
+      }
+
+      .status {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: 0 8px 24px rgba(24, 32, 51, 0.08);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 36px;
+        padding: 8px 13px;
+        border-radius: 999px;
+        background: #e6edff;
+        color: var(--primary-dark);
+        font-weight: 700;
+      }
+
+      .progress {
+        flex: 1 1 260px;
+        height: 12px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #dce5ff;
+      }
+
+      .progress-bar {
+        width: 10%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--primary), #7a9cff);
+        transition: width 180ms ease;
+      }
+
+      .flashcard {
+        position: relative;
+        min-height: 340px;
+        perspective: 1200px;
+      }
+
+      .flashcard-inner {
+        position: absolute;
+        inset: 0;
+        transition: transform 500ms ease;
+        transform-style: preserve-3d;
+      }
+
+      .flashcard.flipped .flashcard-inner {
+        transform: rotateY(180deg);
+      }
+
+      .card-face {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        align-content: center;
+        gap: 22px;
+        padding: clamp(26px, 6vw, 48px);
+        border: 1px solid rgba(49, 88, 212, 0.1);
+        border-radius: 30px;
+        background: var(--card);
+        box-shadow: var(--shadow);
+        backface-visibility: hidden;
+      }
+
+      .card-back {
+        transform: rotateY(180deg);
+        background: #fffaf0;
+      }
+
+      .label {
+        display: inline-flex;
+        width: fit-content;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #4d3300;
+        font-size: 0.92rem;
+        font-weight: 800;
+      }
+
+      .question,
+      .answer {
+        margin: 0;
+        font-size: clamp(1.45rem, 4vw, 2.25rem);
+        font-weight: 800;
+        line-height: 1.35;
+        word-break: keep-all;
+      }
+
+      .hint {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+
+      button {
+        min-width: 118px;
+        min-height: 46px;
+        border: 0;
+        border-radius: 14px;
+        background: var(--primary);
+        color: white;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+        transition:
+          transform 120ms ease,
+          background 120ms ease,
+          box-shadow 120ms ease;
+      }
+
+      button:hover,
+      button:focus-visible {
+        background: var(--primary-dark);
+        box-shadow: 0 8px 18px rgba(49, 88, 212, 0.25);
+        transform: translateY(-1px);
+      }
+
+      button.secondary {
+        background: #ffffff;
+        color: var(--primary);
+        border: 2px solid #c8d4ff;
+      }
+
+      button.secondary:hover,
+      button.secondary:focus-visible {
+        background: #eef3ff;
+      }
+
+      .card-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      .mini-card {
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 8px 20px rgba(24, 32, 51, 0.08);
+      }
+
+      .mini-card strong {
+        color: var(--primary-dark);
+      }
+
+      .mini-card p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        line-height: 1.5;
+        word-break: keep-all;
+      }
+
+      @media (max-width: 640px) {
+        main {
+          width: min(100% - 20px, 920px);
+          padding: 24px 0;
+        }
+
+        .flashcard {
+          min-height: 380px;
+        }
+
+        button {
+          flex: 1 1 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>초등학교 5학년 사회 플래시카드</h1>
+        <p class="subtitle">카드를 눌러 답을 확인하고, 이전/다음 버튼으로 10문제를 복습해 보세요.</p>
+      </header>
+
+      <section class="study-panel" aria-label="사회 플래시카드 학습">
+        <div class="status" aria-live="polite">
+          <span class="badge" id="card-count">1 / 10</span>
+          <div class="progress" aria-hidden="true">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <span class="badge" id="topic">국토</span>
+        </div>
+
+        <button class="flashcard" id="flashcard" type="button" aria-label="카드를 뒤집어 답 보기">
+          <span class="flashcard-inner">
+            <span class="card-face card-front">
+              <span class="label">문제</span>
+              <span class="question" id="question"></span>
+              <span class="hint">클릭하면 답이 보여요.</span>
+            </span>
+            <span class="card-face card-back">
+              <span class="label">정답</span>
+              <span class="answer" id="answer"></span>
+              <span class="hint">다시 클릭하면 문제로 돌아가요.</span>
+            </span>
+          </span>
+        </button>
+
+        <div class="controls">
+          <button class="secondary" id="prev" type="button">이전</button>
+          <button id="flip" type="button">정답 보기</button>
+          <button class="secondary" id="next" type="button">다음</button>
+          <button class="secondary" id="shuffle" type="button">섞기</button>
+        </div>
+      </section>
+
+      <section class="card-list" aria-label="전체 문제 목록" id="card-list"></section>
+    </main>
+
+    <script>
+      const cards = [
+        {
+          topic: "국토",
+          question: "우리나라의 수도이며 정치, 경제, 문화의 중심지인 도시는 어디일까요?",
+          answer: "서울입니다.",
+        },
+        {
+          topic: "국토",
+          question: "우리나라의 동쪽 바다를 부르는 이름은 무엇일까요?",
+          answer: "동해입니다.",
+        },
+        {
+          topic: "자연환경",
+          question: "산지가 많아 물의 흐름이 빠르고 짧은 우리나라 강의 특징은 무엇일까요?",
+          answer: "대체로 동쪽에서 서쪽 또는 남쪽으로 흐르며 길이가 비교적 짧습니다.",
+        },
+        {
+          topic: "생활 모습",
+          question: "높은 산지에서 밭농사를 짓고 고랭지 채소를 재배하는 까닭은 무엇일까요?",
+          answer: "기온이 낮고 일교차가 커서 배추, 무 같은 채소가 잘 자라기 때문입니다.",
+        },
+        {
+          topic: "인권",
+          question: "모든 사람이 태어나면서부터 가지는 기본적인 권리를 무엇이라고 할까요?",
+          answer: "인권이라고 합니다.",
+        },
+        {
+          topic: "민주주의",
+          question: "국민이 선거로 대표를 뽑아 나라의 일을 맡기는 제도를 무엇이라고 할까요?",
+          answer: "대의 민주주의입니다.",
+        },
+        {
+          topic: "경제",
+          question: "가정에서 일정 기간 들어온 돈과 나간 돈을 계획하고 기록하는 것을 무엇이라고 할까요?",
+          answer: "가계부 또는 가정의 예산 관리라고 합니다.",
+        },
+        {
+          topic: "역사",
+          question: "백성을 가르치는 바른 소리라는 뜻으로, 세종대왕이 만든 문자는 무엇일까요?",
+          answer: "훈민정음입니다.",
+        },
+        {
+          topic: "문화유산",
+          question: "오래전부터 전해 내려와 역사적, 예술적 가치가 있는 것을 무엇이라고 할까요?",
+          answer: "문화유산이라고 합니다.",
+        },
+        {
+          topic: "세계와 교류",
+          question: "나라와 나라가 물건, 문화, 정보를 주고받으며 관계를 맺는 것을 무엇이라고 할까요?",
+          answer: "교류라고 합니다.",
+        },
+      ];
+
+      const flashcard = document.querySelector("#flashcard");
+      const count = document.querySelector("#card-count");
+      const topic = document.querySelector("#topic");
+      const progressBar = document.querySelector("#progress-bar");
+      const question = document.querySelector("#question");
+      const answer = document.querySelector("#answer");
+      const flipButton = document.querySelector("#flip");
+      const prevButton = document.querySelector("#prev");
+      const nextButton = document.querySelector("#next");
+      const shuffleButton = document.querySelector("#shuffle");
+      const cardList = document.querySelector("#card-list");
+
+      let currentIndex = 0;
+      let isFlipped = false;
+
+      function renderCard() {
+        const card = cards[currentIndex];
+        question.textContent = card.question;
+        answer.textContent = card.answer;
+        topic.textContent = card.topic;
+        count.textContent = `${currentIndex + 1} / ${cards.length}`;
+        progressBar.style.width = `${((currentIndex + 1) / cards.length) * 100}%`;
+        isFlipped = false;
+        flashcard.classList.remove("flipped");
+        flipButton.textContent = "정답 보기";
+      }
+
+      function flipCard() {
+        isFlipped = !isFlipped;
+        flashcard.classList.toggle("flipped", isFlipped);
+        flipButton.textContent = isFlipped ? "문제 보기" : "정답 보기";
+      }
+
+      function moveCard(step) {
+        currentIndex = (currentIndex + step + cards.length) % cards.length;
+        renderCard();
+      }
+
+      function shuffleCards() {
+        for (let index = cards.length - 1; index > 0; index -= 1) {
+          const randomIndex = Math.floor(Math.random() * (index + 1));
+          [cards[index], cards[randomIndex]] = [cards[randomIndex], cards[index]];
+        }
+        currentIndex = 0;
+        renderCard();
+        renderList();
+      }
+
+      function renderList() {
+        cardList.innerHTML = cards
+          .map(
+            (card, index) => `
+              <article class="mini-card">
+                <strong>${index + 1}. ${card.topic}</strong>
+                <p>${card.question}</p>
+              </article>
+            `,
+          )
+          .join("");
+      }
+
+      flashcard.addEventListener("click", flipCard);
+      flipButton.addEventListener("click", flipCard);
+      prevButton.addEventListener("click", () => moveCard(-1));
+      nextButton.addEventListener("click", () => moveCard(1));
+      shuffleButton.addEventListener("click", shuffleCards);
+
+      document.addEventListener("keydown", (event) => {
+        const target = event.target;
+        const isButtonFocused = target instanceof Element && target.closest("button");
+
+        if (event.key === "ArrowLeft") {
+          moveCard(-1);
+        }
+        if (event.key === "ArrowRight") {
+          moveCard(1);
+        }
+        if (!isButtonFocused && (event.key === " " || event.key === "Enter")) {
+          event.preventDefault();
+          flipCard();
+        }
+      });
+
+      renderCard();
+      renderList();
+    </script>
+  </body>
+</html>
