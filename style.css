@@ -1,0 +1,229 @@
+:root {
+  --bg: #f6efe7;
+  --card: #fffaf3;
+  --ink: #2d2119;
+  --muted: #75685d;
+  --primary: #d95f3f;
+  --primary-dark: #b8472d;
+  --accent: #ffcf5a;
+  --border: #ecd8c3;
+  --shadow: 0 20px 60px rgb(86 54 26 / 18%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgb(255 207 90 / 42%), transparent 30rem),
+    linear-gradient(135deg, #fff8ec 0%, var(--bg) 48%, #f2dfcf 100%);
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.hero {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--primary-dark);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 8vw, 4.8rem);
+  line-height: 1;
+}
+
+.intro {
+  max-width: 620px;
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+.study-card,
+.card-list {
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: rgb(255 250 243 / 82%);
+  box-shadow: var(--shadow);
+}
+
+.study-card {
+  padding: clamp(18px, 4vw, 34px);
+}
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.flashcard {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 340px;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1200px;
+}
+
+.flashcard:focus-visible {
+  outline: 4px solid rgb(217 95 63 / 35%);
+  outline-offset: 6px;
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: clamp(24px, 6vw, 54px);
+  border: 2px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  backface-visibility: hidden;
+  transition: transform 0.5s ease;
+}
+
+.card-front {
+  transform: rotateY(0deg);
+}
+
+.card-back {
+  background: #fff3d4;
+  transform: rotateY(180deg);
+}
+
+.flashcard.is-flipped .card-front {
+  transform: rotateY(180deg);
+}
+
+.flashcard.is-flipped .card-back {
+  transform: rotateY(360deg);
+}
+
+.label {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #55361d;
+  background: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.card-text {
+  display: block;
+  font-size: clamp(1.35rem, 4vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.controls button,
+.question-list button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 16px;
+  color: white;
+  background: var(--primary);
+  font-weight: 900;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.controls button:hover,
+.question-list button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.controls button:focus-visible,
+.question-list button:focus-visible {
+  outline: 3px solid rgb(217 95 63 / 35%);
+  outline-offset: 3px;
+}
+
+.card-list {
+  margin-top: 24px;
+  padding: clamp(18px, 4vw, 28px);
+}
+
+.card-list h2 {
+  margin: 0 0 16px;
+  font-size: 1.35rem;
+}
+
+.question-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.question-list button {
+  padding: 14px;
+  color: var(--ink);
+  background: white;
+  text-align: left;
+  border: 1px solid var(--border);
+}
+
+.question-list button:hover,
+.question-list button.is-active {
+  color: white;
+  background: var(--primary);
+}
+
+@media (max-width: 640px) {
+  .app {
+    width: min(100% - 20px, 960px);
+    padding: 28px 0;
+  }
+
+  .flashcard {
+    min-height: 420px;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+}
