@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>중2 과학 플래시 카드</title>
+    <meta
+      name="description"
+      content="중학교 2학년 과학 핵심 개념을 카드와 퀴즈로 복습하는 웹 앱"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">중학교 2학년 과학</p>
+        <h1>과학 핵심 개념 플래시 카드</h1>
+        <p class="hero-copy">
+          전기와 자기, 물질의 특성, 동물과 에너지, 지구와 별 단원을
+          카드 넘기기와 4지선다 퀴즈로 복습해 보세요.
+        </p>
+      </div>
+      <div class="hero-stats" aria-label="학습 현황">
+        <strong id="masteredCount">0</strong>
+        <span>외운 카드</span>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="toolbar" aria-label="학습 설정">
+        <label>
+          단원
+          <select id="categoryFilter"></select>
+        </label>
+        <label>
+          모드
+          <select id="modeSelect">
+            <option value="cards">플래시 카드</option>
+            <option value="quiz">퀴즈</option>
+          </select>
+        </label>
+        <button id="shuffleButton" type="button">섞기</button>
+        <button id="resetButton" type="button" class="ghost">기록 초기화</button>
+      </section>
+
+      <section id="cardMode" class="study-card" aria-live="polite">
+        <div class="card-meta">
+          <span id="cardCategory"></span>
+          <span id="cardPosition"></span>
+        </div>
+        <button id="flashcard" class="flashcard" type="button" aria-label="카드 뒤집기">
+          <span id="cardLabel" class="card-label">질문</span>
+          <span id="cardText"></span>
+          <span class="flip-hint">클릭해서 뒤집기</span>
+        </button>
+        <div class="actions">
+          <button id="prevButton" type="button">이전</button>
+          <button id="knownButton" type="button" class="success">외웠어요</button>
+          <button id="nextButton" type="button">다음</button>
+        </div>
+      </section>
+
+      <section id="quizMode" class="study-card hidden" aria-live="polite">
+        <div class="card-meta">
+          <span id="quizCategory"></span>
+          <span id="quizPosition"></span>
+        </div>
+        <h2 id="quizQuestion"></h2>
+        <div id="quizOptions" class="quiz-options"></div>
+        <p id="quizFeedback" class="feedback"></p>
+        <div class="actions">
+          <button id="nextQuizButton" type="button">다음 문제</button>
+        </div>
+      </section>
+
+      <section class="progress-panel" aria-label="단원별 진도">
+        <h2>단원별 진도</h2>
+        <div id="progressList" class="progress-list"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
