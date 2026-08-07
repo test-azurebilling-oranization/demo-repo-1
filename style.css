@@ -150,6 +150,13 @@ h1 {
   white-space: pre-line;
 }
 
+.underline-word {
+  padding: 0 0.08em 0.12em;
+  border-bottom: 0.16em solid var(--primary);
+  background: linear-gradient(transparent 62%, rgb(255 207 90 / 55%) 62%);
+  text-decoration: none;
+}
+
 .controls {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

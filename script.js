@@ -1,7 +1,10 @@
 const cards = [
   {
     topic: "어휘",
-    question: "다음 문장에서 밑줄 친 말의 뜻으로 알맞은 것은?\n'친구의 말에 귀를 기울였다.'",
+    question:
+      "다음 문장에서 밑줄 친 말의 뜻으로 알맞은 것은?\n'친구의 말에 귀를 기울였다.'",
+    questionHtml:
+      "다음 문장에서 밑줄 친 말의 뜻으로 알맞은 것은?<br>'친구의 말에 <span class=\"underline-word\">귀를 기울였다</span>.'",
     answer: "정답: 주의 깊게 듣다\n해설: '귀를 기울이다'는 상대의 말을 관심 있게 잘 듣는다는 뜻입니다.",
   },
   {
@@ -67,7 +70,7 @@ let isFlipped = false;
 function renderCard() {
   const card = cards[currentIndex];
 
-  question.textContent = card.question;
+  question.innerHTML = card.questionHtml ?? card.question;
   answer.textContent = card.answer;
   count.textContent = `${currentIndex + 1} / ${cards.length}`;
   topic.textContent = card.topic;
