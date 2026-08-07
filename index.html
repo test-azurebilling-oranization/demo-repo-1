@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>초등학생 자리 배정</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <p class="eyebrow">우리 반 자리 배정 도우미</p>
+        <h1>초등학생 자리 배정을<br />쉽고 공정하게</h1>
+        <p class="description">
+          학생 이름을 입력하고 책상 모양을 고르면 클릭 한 번으로 무작위 자리를 배정합니다.
+        </p>
+      </section>
+
+      <section class="panel controls" aria-labelledby="settings-title">
+        <h2 id="settings-title">자리 배정 설정</h2>
+
+        <div class="grid-form">
+          <label>
+            줄 수
+            <input id="row-count" type="number" min="1" max="10" value="5" />
+          </label>
+          <label>
+            칸 수
+            <input id="column-count" type="number" min="1" max="10" value="6" />
+          </label>
+        </div>
+
+        <label class="student-input-label" for="student-names">
+          학생 이름
+          <span>한 줄에 한 명씩 입력하세요.</span>
+        </label>
+        <textarea
+          id="student-names"
+          rows="10"
+          placeholder="김민준&#10;이서연&#10;박지호&#10;최하은"
+        ></textarea>
+
+        <div class="actions">
+          <button id="assign-button" type="button">자리 배정하기</button>
+          <button id="sample-button" class="secondary" type="button">예시 이름 넣기</button>
+          <button id="clear-button" class="ghost" type="button">초기화</button>
+        </div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel result" aria-labelledby="result-title">
+        <div class="result-header">
+          <div>
+            <p class="eyebrow">칠판</p>
+            <h2 id="result-title">자리표</h2>
+          </div>
+          <button id="print-button" class="secondary" type="button">인쇄하기</button>
+        </div>
+        <div id="seat-map" class="seat-map empty">
+          학생 이름과 줄/칸 수를 입력한 뒤 자리 배정을 눌러주세요.
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
